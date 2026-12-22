@@ -44,7 +44,7 @@ function medxCitation(r) {
   return s;
 }
 function renderApa(r, ref) {
-  const authors = apaAuthors(r.authors || []), year = citationYear(r) || 'n.d.', title = citationTitle(r);
+  const authors = apaAuthors(r.authors || []), year = citationYear(r) || 'n.d.', title = citationTitle(r).replace(/^([a-z])/, m => m.toUpperCase()).replace(/(:\s+)([a-z])/g, (m, a, b) => a + b.toUpperCase());
   ref.replaceChildren();
   ref.append(document.createTextNode(authors ? authors + ' (' + year + '). ' + title + ' ' : title + ' (' + year + '). '));
   const journal = document.createElement('em'); journal.textContent = 'Med-X'; ref.append(journal);
