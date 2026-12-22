@@ -11,3 +11,9 @@
 .citation-box button{border:0;border-radius:5px;background:#1761b2;color:#fff;padding:7px 12px;cursor:pointer}
 .citation-box small{display:inline-block;margin-left:10px;color:#667b94}
 @media(max-width:850px){.topic-filter{gap:6px;margin-top:14px}.topic-filter button{padding:5px 9px}.citation-box small{display:block;margin:8px 0 0}}
+
+.citation-styles{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}.citation-box .citation-styles button{background:#fff;color:#165785;border:1px solid #a6c5d9;border-radius:6px;padding:6px 10px;font-weight:600}.citation-box .citation-styles button[aria-pressed="true"]{background:#155b87;color:#fff;border-color:#155b87}.citation-box .citation-styles button:focus-visible{outline:2px solid #f59e0b;outline-offset:2px}
+
+.detail .body .citation-box p em{all:unset;font-style:italic}
+
+.citation-box p em{all:unset!important;font-style:italic!important}
