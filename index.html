@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Med-X 文献检索平台</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Med-X 文献检索平台</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="enhance.css"></head>
 <body><header><div class="wrap row"><strong>Med-X</strong><b>文献检索平台</b><nav><a href="https://link.springer.com/journal/44258" target="_blank" rel="noopener">期刊官网</a><a href="https://www.editorialmanager.com/medx/" target="_blank" rel="noopener">投稿入口</a></nav></div></header>
 <section class="hero"><canvas aria-hidden="true"></canvas><div class="wrap"><h1>Med-X 文献检索</h1>
 <form><div class="search row"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="q" aria-label="检索文献" placeholder="输入关键词、题名、作者或 DOI"><button class="primary">检索</button></div>
 <div class="filters row"><select id="year" aria-label="发表年份"><option value="">全部年份</option></select><select id="type" aria-label="文章类型"><option value="">全部类型</option></select><select aria-label="排序" id="sort"><option>最新发表</option><option>最早发表</option><option>标题 A–Z</option></select><button type="reset">重置</button></div></form></div></section>
 <main class="wrap"><section class="panel"><div class="bar row"><input type="checkbox" aria-label="选择全部检索结果" id="all"><h2>检索结果</h2><span aria-live="polite" id="count"></span><div class="export"><button id="batch" aria-expanded="false"></button><div id="menu" hidden></div></div></div><div id="list"></div></section>
 <aside class="panel" id="detail"></aside></main><footer>Med-X 期刊编辑部</footer>
-<script src="data.js"></script><script src="export.js"></script><script src="app.js"></script></body></html>
+<script src="data.js"></script><script src="export.js"></script><script src="topics-data.js"></script><script src="enhance.js"></script><script src="app.js"></script></body></html>

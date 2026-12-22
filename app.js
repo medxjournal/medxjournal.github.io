@@ -28,12 +28,12 @@ function show(r,open=false){
  if(!r){detail.innerHTML='<div class="empty">暂无文献详情</div>';return}
  $('a'+r.id).classList.add('active')
  detail.innerHTML='<div class="row bar"><h2>文献详情</h2><button class="close">关闭</button></div><div class="body">'+meta(r)+'<h3>'+xml(r.title)+'</h3><div class="muted">'+xml(r.authors.map(author).join(', '))+'</div><small>Med-X · '+r.y+' · 第 '+r.vol+' 卷 · 文章编号 '+r.num+'</small><small>DOI: '+xml(r.doi)+'</small><div class="actions"><a class="primary" target="_blank" rel="noopener" href="https://link.springer.com/article/'+r.doi+'">查看原文</a><button class="outline" id="single" aria-expanded="false">'+icon+'导出引用</button></div><div id="choices" hidden>'+buttons()+'</div><h4>摘要</h4><p lang="en">'+xml(r.abstract||'出版社页面未提供摘要，请查看原文。')+'</p>'+(r.kw.length?'<h4>关键词</h4><p>'+xml(r.kw.join(' · '))+'</p>':'')+'</div>'
- detail.scrollTop=0
+ showExtras(r,detail);detail.scrollTop=0
  if(open&&matchMedia('(max-width:850px)').matches){detail.classList.add('show');detail.querySelector('.close').focus()}
 }
 function render(){
  const terms=normalize(q.value.trim().replace(/^https?:\/\/(dx\.)?doi.org\//i,'')).split(/\s+/)
- rows=papers.filter(r=>(!year.value||r.y===year.value)&&(!type.value||r.type===type.value)&&terms.every(t=>r.index.includes(t))).sort((a,b)=>sort.selectedIndex===2?a.title.localeCompare(b.title):(sort.selectedIndex?-1:1)*b.date.localeCompare(a.date))
+ rows=papers.filter(r=>matchesTopic(r)&&(!year.value||r.y===year.value)&&(!type.value||r.type===type.value)&&terms.every(t=>r.index.includes(t))).sort((a,b)=>sort.selectedIndex===2?a.title.localeCompare(b.title):(sort.selectedIndex?-1:1)*b.date.localeCompare(a.date))
  $('count').textContent=rows.length+' 篇'
  list.innerHTML=rows.map(r=>'<article id="a'+r.id+'"><input aria-label="选择 '+xml(r.title).replaceAll('"','&quot;')+'" type="checkbox" '+(selected.has(r)?'checked':'')+'><div>'+meta(r)+'<button class="title" lang="en">'+xml(r.title)+'</button><div class="by muted">'+xml(r.authors.slice(0,3).map(author).join(', '))+(r.authors.length>3?' 等':'')+'</div><small>DOI: '+xml(r.doi)+'</small></div></article>').join('')||'<div class="empty">未找到匹配文献，请更换关键词或重置筛选。</div>'
  update();show(rows[0])
@@ -59,7 +59,7 @@ const form=document.querySelector('form')
 form.onsubmit=e=>{e.preventDefault();render()}
 form.onreset=()=>{selected.clear();setTimeout(render)}
 q.oninput=year.onchange=type.onchange=sort.onchange=render
-render()
+setupTopicUI();render()
 function draw(){
  const c=document.querySelector('canvas'),w=c.clientWidth,h=c.clientHeight
  c.width=w*2;c.height=h*2
